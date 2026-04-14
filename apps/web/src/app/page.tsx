@@ -193,7 +193,7 @@ function MonthView(props: {
               onDoubleClick={() => onCreateAt(addHours(startOfDay(d), 9))}>
               <div className="flex items-center justify-between">
                 <button onClick={() => onSelectDay(d)}
-                  className={`text-sm ${today ? 'bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center' : ''}`}>
+                  className={`text-sm w-6 h-6 flex items-center justify-center rounded-full ${today ? 'bg-blue-600 text-white' : ''}`}>
                   {format(d, 'd')}
                 </button>
               </div>

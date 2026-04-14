@@ -117,7 +117,16 @@ export default function EventDialog({ mode, eventId, defaultStart, calendars, on
               <label className="text-sm">
                 開始
                 <input type="datetime-local" className="mt-1 w-full rounded border px-2 py-1"
-                  value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+                  value={startTime} onChange={(e) => {
+                    const v = e.target.value;
+                    setStartTime(v);
+                    if (!v) return;
+                    const minEnd = addHours(new Date(v), 1);
+                    const currentEnd = endTime ? new Date(endTime) : null;
+                    if (!currentEnd || currentEnd < minEnd) {
+                      setEndTime(toLocalInput(minEnd));
+                    }
+                  }} />
               </label>
               <label className="text-sm">
                 終了
