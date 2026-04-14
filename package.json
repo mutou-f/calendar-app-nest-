@@ -1,0 +1,17 @@
+{
+  "name": "calendar-app",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:generate": "npm run -w @calendar-app/database generate",
+    "db:migrate": "npm run -w @calendar-app/database migrate",
+    "db:studio": "npm run -w @calendar-app/database studio",
+    "dev:api": "npm run -w api start:dev",
+    "dev:web": "npm run -w web dev",
+    "build": "npm run -w @calendar-app/database generate && npm run -w api build && npm run -w web build"
+  }
+}
